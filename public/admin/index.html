@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>后台管理 - 列车票务</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    .topbar { background: #1f2733; }
+    .tabs { display: flex; gap: 8px; margin-bottom: 18px; }
+    .tabs button { padding: 9px 18px; border: 1px solid var(--border); background: #fff; border-radius: 6px; cursor: pointer; font-size: 14px; }
+    .tabs button.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .seat-edit-row { display: flex; gap: 8px; margin-bottom: 8px; align-items: center; }
+    .seat-edit-row input { flex: 1; }
+    .seat-edit-row .rm { color: var(--danger); cursor: pointer; font-size: 18px; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">🛠️ 列车票务后台</div>
+    <div class="user-area"><span id="who"></span><a href="#" id="logout" style="color:#fff">退出</a></div>
+  </header>
+  <div class="container">
+    <div class="tabs">
+      <button data-tab="trains" class="active">车次管理</button>
+      <button data-tab="orders">订单管理</button>
+      <button data-tab="users">用户管理</button>
+    </div>
+    <div class="alert" id="alert"></div>
+
+    <!-- Trains -->
+    <div class="card tab-panel" id="panel-trains">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+        <h2 style="margin:0">车次管理</h2>
+        <button class="btn" id="addTrainBtn">+ 新增车次</button>
+      </div>
+      <div id="trainsTable"><div class="empty">加载中...</div></div>
+    </div>
+
+    <!-- Orders -->
+    <div class="card tab-panel" id="panel-orders" style="display:none">
+      <h2>全部订单</h2>
+      <div id="ordersTable"><div class="empty">加载中...</div></div>
+    </div>
+
+    <!-- Users -->
+    <div class="card tab-panel" id="panel-users" style="display:none">
+      <h2>用户列表</h2>
+      <div id="usersTable"><div class="empty">加载中...</div></div>
+    </div>
+  </div>
+
+  <!-- Train editor modal -->
+  <div class="modal-mask" id="trainMask">
+    <div class="modal">
+      <h3 id="trainModalTitle">新增车次</h3>
+      <div class="alert" id="trainAlert"></div>
+      <input type="hidden" id="trainId">
+      <div class="row">
+        <div class="field"><label>车次号</label><input id="f_train_no" placeholder="G101"></div>
+        <div class="field"><label>历时</label><input id="f_duration" placeholder="4h30m"></div>
+      </div>
+      <div class="row">
+        <div class="field"><label>出发站</label><input id="f_from"></div>
+        <div class="field"><label>到达站</label><input id="f_to"></div>
+      </div>
+      <div class="row">
+        <div class="field"><label>出发日期</label><input type="date" id="f_date"></div>
+        <div class="field"><label>出发时间</label><input id="f_dep" placeholder="09:00"></div>
+        <div class="field"><label>到达时间</label><input id="f_arr" placeholder="13:30"></div>
+      </div>
+      <label style="margin-top:8px">席别（席别 / 票价 / 总票数 / 余票）</label>
+      <div id="seatsEditor"></div>
+      <button class="btn secondary sm" id="addSeatRow" style="margin-top:6px">+ 添加席别</button>
+      <div class="modal-actions">
+        <button class="btn secondary" id="trainCancel">取消</button>
+        <button class="btn" id="trainSave">保存</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="admin.js"></script>
+  <script src="dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>车票查询 - 列车票务</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar" id="topbar"></header>
+  <div class="container">
+    <div class="card">
+      <h2>车票查询</h2>
+      <div class="row">
+        <div class="field">
+          <label>出发地</label>
+          <select id="from"></select>
+        </div>
+        <div class="field">
+          <label>目的地</label>
+          <select id="to"></select>
+        </div>
+        <div class="field">
+          <label>出发日期</label>
+          <input type="date" id="date">
+        </div>
+        <div class="field" style="display:flex;align-items:flex-end;max-width:120px">
+          <button class="btn" id="searchBtn" style="width:100%">查询</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="alert" id="alert"></div>
+
+    <div class="card" id="resultCard" style="display:none">
+      <h2 id="resultTitle">车次列表</h2>
+      <div id="results"></div>
+    </div>
+  </div>
+
+  <!-- Booking modal -->
+  <div class="modal-mask" id="bookMask">
+    <div class="modal">
+      <h3>提交订单</h3>
+      <div class="alert" id="bookAlert"></div>
+      <div id="bookInfo" class="muted" style="margin-bottom:14px"></div>
+      <div class="field"><label>选择席别</label><div id="seatPicker"></div></div>
+      <div class="field" style="margin-top:12px"><label>乘车人姓名 *</label><input id="passengerName"></div>
+      <div class="field" style="margin-top:12px"><label>证件号</label><input id="idCard" placeholder="选填"></div>
+      <div class="modal-actions">
+        <button class="btn secondary" id="bookCancel">取消</button>
+        <button class="btn" id="bookConfirm">确认下单</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/common.js"></script>
+  <script src="js/index.js"></script>
+</body>
+</html>

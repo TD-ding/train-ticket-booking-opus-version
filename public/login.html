@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>登录 - 列车票务</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="auth-wrap">
+    <div class="card">
+      <h2>🚄 用户登录</h2>
+      <div class="alert" id="alert"></div>
+      <div class="field">
+        <label>用户名</label>
+        <input id="username" placeholder="请输入用户名" autocomplete="username">
+      </div>
+      <div class="field" style="margin-top:12px">
+        <label>密码</label>
+        <input id="password" type="password" placeholder="请输入密码" autocomplete="current-password">
+      </div>
+      <button class="btn" id="loginBtn" style="width:100%;margin-top:18px">登录</button>
+      <div class="auth-switch">还没有账号？<a href="register.html">立即注册</a></div>
+      <div class="auth-switch muted">测试账号：test / test123</div>
+    </div>
+  </div>
+  <script src="js/common.js"></script>
+  <script>
+    const btn = document.getElementById('loginBtn');
+    async function doLogin() {
+      const username = document.getElementById('username').value.trim();
+      const password = document.getElementById('password').value;
+      if (!username || !password) return showAlert('alert', '请输入用户名和密码');
+      btn.disabled = true;
+      try {
+        const data = await API.post('/api/auth/login', { username, password });
+        API.setAuth(data.token, data.user);
+        location.href = 'index.html';
+      } catch (e) {
+        showAlert('alert', e.message);
+        btn.disabled = false;
+      }
+    }
+    btn.addEventListener('click', doLogin);
+    document.getElementById('password').addEventListener('keydown', (e) => { if (e.key === 'Enter') doLogin(); });
+  </script>
+</body>
+</html>

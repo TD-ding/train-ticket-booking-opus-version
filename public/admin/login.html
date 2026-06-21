@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>管理员登录</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <style>.topbar{background:#1f2733}</style>
+</head>
+<body>
+  <div class="auth-wrap">
+    <div class="card">
+      <h2>🛠️ 后台管理登录</h2>
+      <div class="alert" id="alert"></div>
+      <div class="field"><label>管理员账号</label><input id="username" placeholder="管理员用户名"></div>
+      <div class="field" style="margin-top:12px"><label>密码</label><input id="password" type="password"></div>
+      <button class="btn" id="loginBtn" style="width:100%;margin-top:18px">登录</button>
+      <div class="auth-switch muted">默认账号：admin / admin123</div>
+    </div>
+  </div>
+  <script src="admin.js"></script>
+  <script>
+    const btn = document.getElementById('loginBtn');
+    async function doLogin() {
+      const username = document.getElementById('username').value.trim();
+      const password = document.getElementById('password').value;
+      if (!username || !password) return Admin.alert('alert', '请输入账号和密码');
+      btn.disabled = true;
+      try {
+        const data = await Admin.post('/api/auth/login', { username, password });
+        if (data.user.role !== 'admin') throw new Error('该账号不是管理员');
+        Admin.setAuth(data.token, data.user);
+        location.href = 'index.html';
+      } catch (e) {
+        Admin.alert('alert', e.message);
+        btn.disabled = false;
+      }
+    }
+    btn.addEventListener('click', doLogin);
+    document.getElementById('password').addEventListener('keydown', (e) => { if (e.key === 'Enter') doLogin(); });
+  </script>
+</body>
+</html>
