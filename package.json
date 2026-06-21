@@ -1,0 +1,27 @@
+{
+  "name": "train-ticket-booking-opus-version",
+  "version": "1.0.0",
+  "description": "A 12306-like train ticket booking website with user frontend, admin panel and Node.js/Express/SQLite backend.",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "seed": "node server/seed.js",
+    "dev": "node server/index.js"
+  },
+  "keywords": [
+    "train",
+    "ticket",
+    "booking",
+    "12306",
+    "express",
+    "sqlite"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "better-sqlite3": "^11.3.0",
+    "cors": "^2.8.5",
+    "express": "^4.21.0",
+    "jsonwebtoken": "^9.0.2"
+  }
+}
